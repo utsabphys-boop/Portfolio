@@ -733,6 +733,9 @@ details[open] > summary :is(.card-arrow, .disclosure-arrow) { transform: rotate(
 .timeline dd strong { color: var(--text); font-size: 14px; font-weight: 650; }
 .cv-actions { margin-top: 24px; }
 .contact-email { margin-top: 20px; }
+.contact-addresses { display: grid; gap: .65rem; margin: 0; }
+.contact-addresses dt { color: var(--muted); font-size: .875rem; }
+.contact-addresses dd { margin: 0; }
 .contact-address { display: inline-block; font-size: 1rem; overflow-wrap: anywhere; }
 .contact-webmail { margin-top: 2px; }
 .contact-webmail summary {
