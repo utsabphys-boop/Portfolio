@@ -499,14 +499,15 @@ let cancelMailAppAttempt;
 
 for (const link of mailAppLinks) {
   const webUrl = new URL(link.href);
-  const address = webUrl.searchParams.get("to");
-  if (!address) continue;
+  const addresses = (webUrl.searchParams.get("to") ?? "").split(/[;,]/).filter(Boolean);
+  if (!addresses.length) continue;
 
   const gmail = link.dataset.mailApp === "gmail";
-  const recipient = encodeURIComponent(address);
+  const recipient = encodeURIComponent(addresses.join(gmail ? "," : ";"));
+  const mailtoRecipients = addresses.map(encodeURIComponent).join(",");
   const composeUrl = gmail ? `googlegmail:///co?to=${recipient}` : `ms-outlook://compose?to=${recipient}`;
   const androidPackage = gmail ? "com.google.android.gm" : "com.microsoft.office.outlook";
-  const intentUrl = `intent:${recipient}#Intent;scheme=mailto;action=android.intent.action.SENDTO;` +
+  const intentUrl = `intent:${mailtoRecipients}#Intent;scheme=mailto;action=android.intent.action.SENDTO;` +
     `package=${androidPackage};S.browser_fallback_url=${encodeURIComponent(webUrl.href)};end`;
   const webLabel = link.getAttribute("aria-label");
 
