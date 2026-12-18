@@ -709,6 +709,7 @@ details[open] > summary :is(.card-arrow, .disclosure-arrow) { transform: rotate(
 
 .conference-entry:not([hidden]) ~ .conference-entry:not([hidden]) { border-top: 1px solid var(--line); }
 .conference-date { color: var(--accent-dark); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.conference-slides { margin-top: 10px; }
 
 .profile-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
 .profile-panel {
