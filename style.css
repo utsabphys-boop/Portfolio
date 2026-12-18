@@ -709,7 +709,7 @@ details[open] > summary :is(.card-arrow, .disclosure-arrow) { transform: rotate(
 
 .conference-entry:not([hidden]) ~ .conference-entry:not([hidden]) { border-top: 1px solid var(--line); }
 .conference-date { color: var(--accent-dark); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.conference-slides { margin-top: 10px; }
+.conference-slides { grid-column: 3; align-self: center; justify-self: end; white-space: nowrap; }
 
 .profile-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
 .profile-panel {
@@ -932,6 +932,7 @@ details[open] > summary :is(.card-arrow, .disclosure-arrow) { transform: rotate(
   .publication-links { grid-column: 2; }
   .publication-links .text-link { align-items: center; min-height: 44px; }
   .conference-entry { grid-template-columns: minmax(0, 1fr); gap: 5px; padding-block: 15px; }
+  .conference-slides { grid-column: 1; margin-top: 5px; }
 }
 
 @media (max-width: 380px) {
